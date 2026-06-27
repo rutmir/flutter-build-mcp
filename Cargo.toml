@@ -1,0 +1,26 @@
+[package]
+name = "flutter-build-mcp"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.88"
+description = "MCP server wrapping `flutter build` / `test` / `analyze` and returning structured diagnostics for token-efficient agent feedback loops"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[[bin]]
+name = "flutter-build-mcp"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+shellexpand = "3"
+toml = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "fs", "time", "signal", "io-std", "io-util", "sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+tempfile = "3"

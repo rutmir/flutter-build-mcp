@@ -1,0 +1,30 @@
+# Example flutter-build-mcp config — OPTIONAL.
+#
+# The server needs NO config file. Project identity comes from the
+# `project_dir` tool parameter (MCP) or `--project-dir` / cwd (CLI), and
+# the Flutter binary is `flutter` on PATH (or a project-local FVM SDK if
+# present). This file only carries power-user overrides; pass it with
+# `--config <path>`. All paths support ~ and $ENV expansion.
+
+[runner]
+# Pin a specific Flutter binary. Leave at "flutter" to use PATH; a
+# project-local FVM SDK (<root>/.fvm/flutter_sdk/bin/flutter) is auto-
+# preferred when this is left at the default.
+flutter_bin = "flutter"
+
+# Hard cap on a single tool invocation. After this the MCP kills the
+# child process and returns an isError response. Pick generously —
+# release builds on cold caches can be slow.
+timeout_secs = 600
+
+# Pass --no-color where Flutter supports it. Keeps any fallback raw-log
+# output (when the parser can't make sense of an event) free of ANSI noise.
+no_color = true
+
+
+# [project] is optional too. `name` is just a display label in fb_info
+# (defaults to the project directory's basename); `default_target` is
+# used by fb_build when the caller omits `target`.
+[project]
+name = ""              # "" → derived from the project directory basename
+default_target = "apk-debug"

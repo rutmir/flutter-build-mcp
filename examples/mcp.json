@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "flutter-build": {
+      "command": "/path/to/flutter-build-mcp",
+      "args": ["serve"]
+    }
+  }
+}
